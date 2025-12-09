@@ -1,0 +1,23 @@
+{
+    "name": "opcua-webapp",
+    "version": "1.0.0",
+    "description": "Lightweight web app to create and manage a local OPC-UA server",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "keywords": [
+        "opcua",
+        "server",
+        "web",
+        "monitoring"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.18.2",
+        "node-opcua": "^2.119.0",
+        "cors": "^2.8.5"
+    }
+}

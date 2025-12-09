@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server-OPCUA | Gestión de Servidores OPC-UA</title>
+    <meta name="description"
+        content="Aplicación web ligera y moderna para crear, configurar y gestionar servidores OPC-UA locales con interfaz visual premium">
+    <meta name="keywords" content="OPC-UA, servidor, industrial, IoT, monitoreo, Node.js">
+    <meta name="author" content="QuQuDril">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Server-OPCUA - Gestión de Servidores OPC-UA">
+    <meta property="og:description"
+        content="Aplicación web ligera para gestionar servidores OPC-UA con interfaz premium">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qququdril.github.io/Server-OPCUA/">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🔧</span>
+                    <span class="logo-text">Server-OPCUA</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Características</a>
+                    <a href="#demo" class="nav-link">Demo</a>
+                    <a href="#docs" class="nav-link">Documentación</a>
+                    <a href="https://github.com/QuQuDril/Server-OPCUA" class="btn btn-primary" target="_blank">
+                        <span class="btn-icon">⭐</span>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Open Source • MIT License
+                </div>
+                <h1 class="hero-title">
+                    Gestiona Servidores <span class="gradient-text">OPC-UA</span><br>
+                    con Elegancia y Simplicidad
+                </h1>
+                <p class="hero-description">
+                    Aplicación web ligera y moderna que te permite crear, configurar y monitorear
+                    servidores OPC-UA locales con una interfaz visual premium. Perfecta para
+                    desarrollo, pruebas y monitoreo industrial.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://github.com/QuQuDril/Server-OPCUA/archive/refs/heads/main.zip"
+                        class="btn btn-large btn-primary">
+                        <span class="btn-icon">⬇️</span>
+                        Descargar Ahora
+                    </a>
+                    <a href="#demo" class="btn btn-large btn-secondary">
+                        <span class="btn-icon">▶️</span>
+                        Ver Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">&lt; 5 MB</div>
+                        <div class="stat-label">Peso Total</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Vulnerabilidades</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Node 20+</div>
+                        <div class="stat-label">Compatible</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Características Principales</h2>
+                <p class="section-description">
+                    Todo lo que necesitas para gestionar servidores OPC-UA de forma profesional
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Gestión de Variables</h3>
+                    <p class="feature-description">
+                        Crea y configura variables OPC-UA con tipos personalizados (Boolean, Int32, Double, Float,
+                        String, UInt32).
+                        Define modos de acceso y valores iniciales.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3 class="feature-title">Servidor Local</h3>
+                    <p class="feature-description">
+                        Inicia y detén servidores OPC-UA en localhost:4840. Compatible con clientes estándar
+                        como UaExpert y Prosys OPC UA Browser.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Monitoreo en Tiempo Real</h3>
+                    <p class="feature-description">
+                        Visualiza y edita valores de variables en tiempo real con actualización automática
+                        cada 2 segundos. Feedback instantáneo con notificaciones.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Interfaz Premium</h3>
+                    <p class="feature-description">
+                        Diseño glassmorphism moderno con gradientes dinámicos, micro-animaciones y
+                        tipografía profesional. Responsive y optimizado.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">API REST Completa</h3>
+                    <p class="feature-description">
+                        Endpoints REST para integración con otras aplicaciones. Control total del
+                        servidor y variables mediante HTTP.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Seguro y Ligero</h3>
+                    <p class="feature-description">
+                        Sin vulnerabilidades conocidas. Solo 3 dependencias directas.
+                        Código abierto y auditado por la comunidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Interfaz en Acción</h2>
+                <p class="section-description">
+                    Diseño moderno con glassmorphism y animaciones suaves
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <div class="demo-image">
+                    <img src="assets/screenshot.png" alt="Server-OPCUA Screenshot" onerror="this.style.display='none'">
+                    <div class="demo-placeholder">
+                        <div class="placeholder-icon">🖼️</div>
+                        <p>Captura de pantalla de la aplicación</p>
+                        <small>Ejecuta la aplicación localmente para ver la interfaz completa</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-stack">
+                <h3 class="tech-title">Stack Tecnológico</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <span class="tech-icon">📦</span>
+                        <span class="tech-name">Node.js 20+</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🚀</span>
+                        <span class="tech-name">Express</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🔧</span>
+                        <span class="tech-name">node-opcua</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🎨</span>
+                        <span class="tech-name">Vanilla CSS</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">⚡</span>
+                        <span class="tech-name">Vanilla JS</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🌐</span>
+                        <span class="tech-name">HTML5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="docs" class="documentation">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Instalación Rápida</h2>
+                <p class="section-description">
+                    Comienza en menos de 5 minutos
+                </p>
+            </div>
+
+            <div class="docs-grid">
+                <div class="doc-card">
+                    <div class="doc-number">1</div>
+                    <h3 class="doc-title">Clonar Repositorio</h3>
+                    <div class="code-block">
+                        <code>git clone https://github.com/QuQuDril/Server-OPCUA.git</code>
+                    </div>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-number">2</div>
+                    <h3 class="doc-title">Instalar Dependencias</h3>
+                    <div class="code-block">
+                        <code>cd Server-OPCUA<br>npm install</code>
+                    </div>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-number">3</div>
+                    <h3 class="doc-title">Ejecutar Aplicación</h3>
+                    <div class="code-block">
+                        <code>npm start</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="docs-links">
+                <a href="https://github.com/QuQuDril/Server-OPCUA#readme" class="docs-link" target="_blank">
+                    📚 Documentación Completa
+                </a>
+                <a href="https://github.com/QuQuDril/Server-OPCUA#-api-rest" class="docs-link" target="_blank">
+                    🔌 API Reference
+                </a>
+                <a href="https://github.com/QuQuDril/Server-OPCUA/issues" class="docs-link" target="_blank">
+                    🐛 Reportar Bug
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">¿Listo para empezar?</h2>
+                <p class="cta-description">
+                    Descarga Server-OPCUA y comienza a gestionar tus servidores OPC-UA hoy mismo
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/QuQuDril/Server-OPCUA" class="btn btn-large btn-primary"
+                        target="_blank">
+                        <span class="btn-icon">⭐</span>
+                        Ver en GitHub
+                    </a>
+                    <a href="https://github.com/QuQuDril/Server-OPCUA/archive/refs/heads/main.zip"
+                        class="btn btn-large btn-secondary">
+                        <span class="btn-icon">⬇️</span>
+                        Descargar ZIP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">🔧</span>
+                        <span class="logo-text">Server-OPCUA</span>
+                    </div>
+                    <p class="footer-description">
+                        Aplicación web ligera para gestión de servidores OPC-UA
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-title">Proyecto</h4>
+                        <a href="https://github.com/QuQuDril/Server-OPCUA" class="footer-link">GitHub</a>
+                        <a href="https://github.com/QuQuDril/Server-OPCUA#readme" class="footer-link">Documentación</a>
+                        <a href="https://github.com/QuQuDril/Server-OPCUA/blob/main/LICENSE"
+                            class="footer-link">Licencia MIT</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-title">Recursos</h4>
+                        <a href="https://github.com/QuQuDril/Server-OPCUA/issues" class="footer-link">Issues</a>
+                        <a href="https://github.com/QuQuDril/Server-OPCUA/pulls" class="footer-link">Pull Requests</a>
+                        <a href="https://github.com/node-opcua/node-opcua" class="footer-link">node-opcua</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-title">Autor</h4>
+                        <a href="https://github.com/QuQuDril" class="footer-link">@QuQuDril</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 QuQuDril. Licencia MIT. Construido con ❤️ y Node.js</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

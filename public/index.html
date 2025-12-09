@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPC-UA Server Manager | Control Panel</title>
+    <meta name="description" content="Lightweight web application to create and manage a local OPC-UA server with real-time monitoring">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background gradient -->
+    <div class="bg-gradient"></div>
+    
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+    
+    <!-- Main container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🔧</span>
+                    OPC-UA Server Manager
+                </h1>
+                <p class="subtitle">Create and manage your local OPC-UA server with ease</p>
+            </div>
+            <div class="server-status" id="server-status">
+                <div class="status-indicator offline"></div>
+                <span class="status-text">Offline</span>
+            </div>
+        </header>
+
+        <!-- Server Controls -->
+        <section class="card server-controls">
+            <h2 class="card-title">
+                <span class="icon">⚙️</span>
+                Server Controls
+            </h2>
+            <div class="controls-grid">
+                <button id="start-server-btn" class="btn btn-primary">
+                    <span class="btn-icon">▶️</span>
+                    Start Server
+                </button>
+                <button id="stop-server-btn" class="btn btn-danger" disabled>
+                    <span class="btn-icon">⏹️</span>
+                    Stop Server
+                </button>
+            </div>
+            <div id="server-info" class="server-info hidden">
+                <p><strong>Endpoint:</strong> <code id="endpoint-url">-</code></p>
+                <p><strong>Variables:</strong> <span id="variable-count">0</span></p>
+            </div>
+        </section>
+
+        <!-- Variable Configuration -->
+        <section class="card variable-config">
+            <h2 class="card-title">
+                <span class="icon">📝</span>
+                Variable Configuration
+            </h2>
+            <form id="variable-form" class="variable-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="var-name">Variable Name</label>
+                        <input 
+                            type="text" 
+                            id="var-name" 
+                            placeholder="e.g., Temperature" 
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="var-type">Data Type</label>
+                        <select id="var-type" required>
+                            <option value="Boolean">Boolean</option>
+                            <option value="Int32" selected>Int32</option>
+                            <option value="Double">Double</option>
+                            <option value="Float">Float</option>
+                            <option value="String">String</option>
+                            <option value="UInt32">UInt32</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="var-mode">Access Mode</label>
+                        <select id="var-mode" required>
+                            <option value="rw" selected>Read/Write</option>
+                            <option value="r">Read Only</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="var-value">Initial Value</label>
+                        <input 
+                            type="text" 
+                            id="var-value" 
+                            placeholder="e.g., 25.5" 
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary">
+                    <span class="btn-icon">➕</span>
+                    Add Variable
+                </button>
+            </form>
+
+            <!-- Variables List -->
+            <div id="variables-list" class="variables-list">
+                <h3 class="list-title">Configured Variables (<span id="config-count">0</span>)</h3>
+                <div id="variables-container" class="variables-container">
+                    <p class="empty-state">No variables configured yet. Add your first variable above.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monitoring Panel -->
+        <section class="card monitoring-panel">
+            <div class="panel-header">
+                <h2 class="card-title">
+                    <span class="icon">📊</span>
+                    Real-Time Monitoring
+                </h2>
+                <button id="refresh-btn" class="btn btn-small" disabled>
+                    <span class="btn-icon">🔄</span>
+                    Refresh
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table id="monitoring-table" class="monitoring-table">
+                    <thead>
+                        <tr>
+                            <th>Node ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Mode</th>
+                            <th>Current Value</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monitoring-body">
+                        <tr class="empty-row">
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <span class="icon">🚀</span>
+                                    <p>Start the server to begin monitoring</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ using Node.js + node-opcua | Lightweight & Premium</p>
+        </footer>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Variable Value</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-value">New Value</label>
+                    <input type="text" id="edit-value" placeholder="Enter new value">
+                </div>
+                <p class="modal-info">
+                    <strong>Variable:</strong> <span id="edit-var-name">-</span><br>
+                    <strong>Type:</strong> <span id="edit-var-type">-</span>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="modal-save">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
